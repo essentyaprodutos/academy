@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academy da Mulher sem Autossabotagem</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#F7F0E6;--blush:#D4957A;--terracotta:#B5563A;
+  --wine:#6B2737;--deep:#1A0A0E;--deeper:#0D0508;
+  --gold:#C8973F;--gold-light:#E8C87A;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--deep);color:var(--cream);font-family:'Jost',sans-serif;overflow-x:hidden;}
+
+/* GRAIN */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.4;
+}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:20px;padding:0 80px;margin:60px 0;}
+.divider-line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--blush),transparent);}
+.divider-diamond{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shimmer{0%,100%{opacity:0.6;}50%{opacity:1;}}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:0.6;}100%{transform:scale(1.5);opacity:0;}}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--wine) 0%,var(--deep) 55%);padding:80px 40px;
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%,rgba(212,149,122,0.12) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-content{max-width:900px;text-align:center;position:relative;z-index:2;}
+.hero-eyebrow{
+  font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:300;
+  letter-spacing:0.5em;text-transform:uppercase;color:var(--gold-light);
+  margin-bottom:20px;opacity:0;animation:fadeUp 1s ease 0.2s forwards;
+}
+.hero-title{
+  font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,72px);
+  font-weight:900;line-height:1.1;letter-spacing:0.02em;margin-bottom:20px;
+  opacity:0;animation:fadeUp 1s ease 0.4s forwards;
+}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2vw,24px);
+  font-weight:300;font-style:italic;color:rgba(247,240,230,0.65);
+  line-height:1.6;max-width:700px;margin:0 auto 40px;
+  opacity:0;animation:fadeUp 1s ease 0.6s forwards;
+}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:14px;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--blush) 100%);
+  color:var(--deep);font-family:'Jost',sans-serif;font-size:14px;
+  font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
+  text-decoration:none;padding:22px 48px;border:none;cursor:pointer;
+  position:relative;overflow:hidden;
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+  opacity:0;animation:fadeUp 1s ease 0.8s forwards;
+}
+.btn-cta::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--blush) 0%,var(--gold) 100%);
+  opacity:0;transition:opacity 0.4s ease;
+}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(200,151,63,0.35);}
+.btn-cta:hover::before{opacity:1;}
+.btn-cta span{position:relative;z-index:1;}
+
+/* SECTION */
+.section{padding:100px 40px;}
+.section.dark{background:var(--deeper);}
+.section.wine{background:linear-gradient(160deg,rgba(107,39,55,0.25) 0%,var(--deeper) 100%);}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-label{
+  font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:0.5em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:28px;
+  display:flex;align-items:center;gap:16px;justify-content:center;
+}
+.section-label::before,.section-label::after{content:'';width:40px;height:1px;background:var(--gold);opacity:0.5;}
+.sec-title{
+  font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,54px);
+  font-weight:700;line-height:1.2;text-align:center;margin-bottom:20px;
+}
+.sec-title em{font-style:italic;color:var(--blush);}
+.sec-sub{
+  font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;
+  font-style:italic;color:rgba(247,240,230,0.6);line-height:1.7;
+  max-width:750px;margin:0 auto 60px;text-align:center;
+}
+
+/* GRID */
+.benefits-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:40px;margin-top:60px;
+}
+.benefit-card{
+  padding:40px 36px;
+  background:rgba(107,39,55,0.15);
+  border:1px solid rgba(200,151,63,0.2);
+  transition:all 0.3s ease;
+}
+.benefit-card:hover{
+  background:rgba(107,39,55,0.3);
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+.benefit-icon{
+  font-family:'Playfair Display',serif;font-size:36px;font-weight:700;
+  color:var(--gold);margin-bottom:20px;display:block;
+}
+.benefit-title{
+  font-family:'Playfair Display',serif;font-size:22px;font-weight:700;
+  margin-bottom:12px;line-height:1.3;
+}
+.benefit-text{
+  font-size:16px;font-weight:300;line-height:1.8;
+  color:rgba(247,240,230,0.7);
+}
+
+/* MODULES */
+.modules-list{display:flex;flex-direction:column;gap:2px;margin-top:50px;}
+.module{
+  display:grid;grid-template-columns:100px 1fr;gap:0;
+  background:rgba(107,39,55,0.2);
+  border-bottom:1px solid rgba(200,151,63,0.1);
+  transition:background 0.3s ease;
+}
+.module:hover{background:rgba(107,39,55,0.35);}
+.module-num{
+  display:flex;align-items:center;justify-content:center;
+  padding:40px 0;border-right:1px solid rgba(200,151,63,0.15);
+}
+.mod-number{
+  font-family:'Playfair Display',serif;font-size:48px;font-weight:900;
+  color:rgba(200,151,63,0.25);line-height:1;
+}
+.module-content{padding:40px;}
+.mod-title{
+  font-family:'Playfair Display',serif;font-size:24px;font-weight:700;
+  margin-bottom:10px;line-height:1.3;
+}
+.mod-desc{
+  font-size:16px;font-weight:300;line-height:1.8;
+  color:rgba(247,240,230,0.65);
+}
+
+/* TESTIMONIALS */
+.testimonials{margin-top:60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:30px;}
+.testimonial{
+  padding:40px;background:rgba(107,39,55,0.2);
+  border:1px solid rgba(200,151,63,0.15);
+}
+.test-quote{
+  font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;
+  line-height:1.7;color:rgba(247,240,230,0.8);margin-bottom:24px;
+}
+.test-author{
+  font-size:14px;font-weight:500;color:var(--gold-light);
+  letter-spacing:0.08em;
+}
+.test-role{
+  font-size:13px;font-weight:300;color:rgba(247,240,230,0.5);
+  margin-top:4px;
+}
+
+/* GUARANTEE */
+.guarantee-box{
+  max-width:800px;margin:60px auto 0;padding:50px;
+  background:rgba(107,39,55,0.25);
+  border:2px solid var(--gold);text-align:center;
+}
+.guarantee-title{
+  font-family:'Playfair Display',serif;font-size:32px;font-weight:700;
+  color:var(--gold);margin-bottom:20px;
+}
+.guarantee-text{
+  font-size:18px;font-weight:300;line-height:1.8;
+  color:rgba(247,240,230,0.75);
+}
+
+/* FOOTER CTA */
+.footer-cta{
+  padding:120px 40px;text-align:center;
+  background:linear-gradient(160deg,var(--wine) 0%,var(--deeper) 100%);
+}
+.footer-cta-title{
+  font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,56px);
+  font-weight:900;line-height:1.2;margin-bottom:30px;
+}
+.footer-cta-sub{
+  font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;
+  color:rgba(247,240,230,0.65);margin-bottom:40px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{padding:60px 24px;}
+  .section{padding:60px 24px;}
+  .divider{padding:0 40px;}
+  .benefits-grid,.testimonials{grid-template-columns:1fr;}
+  .module{grid-template-columns:80px 1fr;}
+  .guarantee-box{padding:30px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">TRANSFORMAÇÃO PROFUNDA</div>
+    <h1 class="hero-title">Academy da Mulher<br>sem Autossabotagem</h1>
+    <p class="hero-subtitle">
+      Liberte-se das vozes que te prendem
+    </p>
+    <p class="hero-subtitle" style="font-style:italic;font-size:1.4em;margin-top:10px;">
+      "A liberdade começa quando você para de ser sua própria prisão"
+    </p>
+    <a href="https://pay.kiwify.com.br/nbUpBls" class="btn-cta">
+      <span>QUERO ME INSCREVER</span>
+      <span>→</span>
+    </a>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-diamond"></div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- SOBRE -->
+<section class="section dark">
+  <div class="section-inner">
+    <div class="section-label">VOCÊ SE RECONHECE AQUI?</div>
+    <h2 class="sec-title">Estes são os <em>sinais</em></h2>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <span class="benefit-icon">🔒</span>
+        <h3 class="benefit-title">Paralisada pelo medo</h3>
+        <p class="benefit-text">
+          Quer mudar, mas o medo de dar o próximo passo te congela. 
+          Cada decisão parece um risco imenso.
+        </p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">💔</span>
+        <h3 class="benefit-title">Relacionamentos que drenam</h3>
+        <p class="benefit-text">
+          Sabe que precisa sair de padrões abusivos ou dependentes, 
+          mas não sente força para romper.
+        </p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">🗣️</span>
+        <h3 class="benefit-title">Vozes internas sabotadoras</h3>
+        <p class="benefit-text">
+          "Você não é capaz", "Não vai dar certo", "Você não merece". 
+          Essas vozes destroem sua motivação.
+        </p>
+      </div>
+
+      <div class="benefit-card">
+        <span class="benefit-icon">🚪</span>
+        <h3 class="benefit-title">Portas que não se abrem</h3>
+        <p class="benefit-text">
+          Busca transformação, mas não sabe qual porta abrir. 
+          Sente que está travada no mesmo lugar.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-diamond"></div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- MÓDULOS -->
+<section class="section wine">
+  <div class="section-inner">
+    <div class="section-label">CONTEÚDO</div>
+    <h2 class="sec-title">8 Módulos <em>Transformadores</em></h2>
+    <p class="sec-sub">
+      Cada módulo com 1 ferramenta exclusiva para sua transformação prática e profunda.
+    </p>
+
+    <div class="modules-list">
+      <div class="module">
+        <div class="module-num">
+          <div class="mod-number">01</div>
+        </div>
+        <div class="module-content">
+          <h3 class="mod-title">Reconhecendo a Sabotagem</h3>
+          <p class="mod-desc">
+            Identifique os padrões invisíveis que te prendem e impedem seu crescimento.
+          </p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-num">
+          <div class="mod-number">02</div>
+        </div>
+        <div class="module-content">
+          <h3 class="mod-title">As Vozes Internas</h3>
+          <p class="mod-desc">
+            Desmonte o discurso que te paralisa e aprenda a silenciar as vozes sabotadoras.
+          </p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-num">
+          <div class="mod-number">03</div>
+        </div>
+        <div class="module-content">
+          <h3 class="mod-title">Medo vs. Coragem</h3>
+          <p class="mod-desc">
+            Transforme o medo em impulso para ação. Desenvolva coragem autêntica.
+          </p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-num">
+          <div class="mod-number">04</div>
+        </div>
+        <div class="module-content">
+          <h3 class="mod-title">Rompendo Padrões</h3>
+          <p class="mod-desc">
+            Saia de relacionamentos que drenam sua energia e rompa ciclos limitantes.
+          </p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-num">
+          <div class="mod-number">05</div>
+        </div>
+        <div class="module-content">
+          <h3 class="mod-title">Força Interior</h3>
+          <p class="mod-desc">
+            Encontre a força necessária para bancar suas escolhas e sustentar mudanças.
+          </p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-num">
+          <div class="mod-number">06</div>
+        </div>
+        <div class="module-content">
+          <h3 class="mod-title">Decisões Conscientes</h3>
+          <p class="mod-desc">
+            Escolha com clareza e intencionalidade, não movida pelo medo ou pela pressão.
+          </p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-num">
+          <div class="mod-number">07</div>
+        </div>
+        <div class="module-content">
+          <h3 class="mod-title">Liberdade Emocional</h3>
+          <p class="mod-desc">
+            Quebre as algemas invisíveis e experimente verdadeira liberdade emocional.
+          </p>
+        </div>
+      </div>
+
+      <div class="module">
+        <div class="module-num">
+          <div class="mod-number">08</div>
+        </div>
+        <div class="module-content">
+          <h3 class="mod-title">A Nova Você</h3>
+          <p class="mod-desc">
+            Integre toda a transformação e consolide a nova versão de si mesma. Voe alto.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-diamond"></div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- DEPOIMENTOS -->
+<section class="section dark">
+  <div class="section-inner">
+    <div class="section-label">TRANSFORMAÇÕES</div>
+    <h2 class="sec-title">O que as alunas <em>dizem</em></h2>
+    <p class="sec-sub">
+      Histórias reais de mulheres que romperam com a autossabotagem e 
+      transformaram suas vidas.
+    </p>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <p class="test-quote">
+          "Pontuou posturas que eu preciso melhorar, para me comportar de acordo com aquilo que eu acredito que estou comunicando ao mundo. A tarefa que vou levar pra vida: tirar o eu ACHO e transformar em EU ACREDITO, EU SEI, TENHO CERTEZA. 'Eu acho' demonstra muito das minhas incertezas e inseguranças e não é essa imagem que quero mostrar de mim."
+        </p>
+        <div class="test-author">Aluna da Academy</div>
+        <div class="test-role">Depoimento sobre Autossabotagem</div>
+      </div>
+
+      <div class="testimonial">
+        <p class="test-quote">
+          "Me impactou e me fez refletir sobre os 'porquês' da minha vida. Foi um choque de realidade para clarear meus pensamentos. Está evoluindo no que eu preciso sanar e me mostrando além do foco principal pelo qual me inscrevi, mas me mostrando a importância da intencionalidade e de tomar boas decisões."
+        </p>
+        <div class="test-author">Aluna da Academy</div>
+        <div class="test-role">Feedback Encontro 3</div>
+      </div>
+
+      <div class="testimonial">
+        <p class="test-quote">
+          "Muito obrigada pela sua paciência, dedicação e, principalmente, por compartilhar seu conhecimento!"
+        </p>
+        <div class="test-author">Aluna da Academy</div>
+        <div class="test-role">Transmutar: Transmutar vidas para realizar sonhos</div>
+      </div>
+
+      <div class="testimonial">
+        <p class="test-quote">
+          "Como sua mentorada, a visão do meu negócio foi totalmente transformada. No nosso encontro, você me apontou uma possibilidade muito maior no meu lançamento como Mentora. Eu já tinha lançado o meu produto, mas no processo você me fez ver outras possibilidades!"
+        </p>
+        <div class="test-author">Mentorada</div>
+        <div class="test-role">Transformação de Negócio</div>
+      </div>
+
+      <div class="testimonial">
+        <p class="test-quote">
+          "Essa ferramenta é bárbara, traz um raio X incrível, consegui identificar muitas coisas que ainda estavam ocultas sobre mim. Aprendi tanto, o que preciso alinhar, o que já superei e o melhor o que posso contribuir para um mundo ainda melhor. Foi através do mapa que identifiquei meus talentos naturais que ainda estavam adormecidos, estou fazendo uma transição de carreira, graças aos talentos revelados. Através do MAPA tive a consciência do meu potencial."
+        </p>
+        <div class="test-author">Aluna da Academy</div>
+        <div class="test-role">Descoberta de Talentos e Transição de Carreira</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-diamond"></div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- GARANTIA -->
+<section class="section wine">
+  <div class="section-inner">
+    <div class="section-label">BÔNUS EXCLUSIVO</div>
+    <h2 class="sec-title">Presente especial <em>para você</em></h2>
+    
+    <div class="guarantee-box" style="background:linear-gradient(135deg, rgba(212,168,64,0.2), rgba(107,39,55,0.2));border-color:var(--gold);">
+      <h3 class="guarantee-title">🎁 Mapa de Energia Financeira</h3>
+      <p class="guarantee-text">
+        O <strong>Mapa de Energia Financeira</strong> é uma ferramenta poderosa para 
+        identificar e transformar bloqueios financeiros, alinhando sua energia interna 
+        com abundância e prosperidade. Você o receberá em até 7 dias após enviar seus dados.
+      </p>
+      <p class="guarantee-text" style="margin-top:20px;font-size:17px;">
+        Este bônus complementa perfeitamente sua transformação, conectando libertação 
+        emocional com prosperidade material.
+      </p>
+      
+      <div style="margin-top:35px;padding:25px;background:rgba(0,0,0,0.2);border-radius:10px;border-left:4px solid var(--gold);">
+        <p style="font-size:16px;font-weight:600;color:var(--gold-light);margin-bottom:15px;">
+          📧 PARA RECEBER SEU MAPA:
+        </p>
+        <p style="font-size:15px;line-height:1.8;text-align:left;">
+          <strong>Logo após sua inscrição</strong>, envie um e-mail para:<br>
+          <strong style="color:var(--gold-light);font-size:17px;">gestaodoeu26@gmail.com</strong><br><br>
+          Incluindo:<br>
+          • Seu <strong>nome completo de batismo</strong> (com acentuação)<br>
+          • Sua <strong>data de nascimento</strong> completa<br><br>
+          <em style="opacity:0.9;">Você receberá seu Mapa de Energia Financeira em até 7 dias.</em>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta" id="inscricao">
+  <div class="section-inner">
+    <h2 class="footer-cta-title">Pronta para se libertar<br>da autossabotagem?</h2>
+    <p class="footer-cta-sub">
+      Sua transformação começa com uma escolha. Escolha se reconhecer. Escolha crescer.
+    </p>
+    
+    <div style="background:rgba(255,255,255,0.1);padding:40px;border-radius:20px;max-width:600px;margin:40px auto;backdrop-filter:blur(10px);">
+      <p style="font-size:1.3em;margin-bottom:15px;color:var(--gold-light);">INVESTIMENTO</p>
+      <p style="font-size:4em;font-weight:900;margin:20px 0;line-height:1;">R$ 97</p>
+      <p style="font-size:1.2em;margin-bottom:25px;opacity:0.9;">Pagamento único • Acesso vitalício</p>
+      
+      <p style="font-size:1.1em;line-height:1.8;margin-bottom:25px;">
+        ✅ 8 Módulos Completos<br>
+        ✅ 8 Ferramentas Exclusivas<br>
+        ✅ Bônus: Mapa de Energia Financeira (após 7 dias)<br>
+        ✅ Acesso Imediato e Vitalício
+      </p>
+    </div>
+    
+    <!-- LINK KIWIFY INSERIDO -->
+    <a href="https://pay.kiwify.com.br/nbUpBls" class="btn-cta" style="font-size:1.4em;padding:25px 55px;">
+      <span>QUERO ME LIBERTAR AGORA</span>
+      <span>→</span>
+    </a>
+    
+    <p style="margin-top:30px;font-size:15px;color:rgba(247,240,230,0.7);">
+      🔒 Ambiente seguro de pagamento
+    </p>
+  </div>
+</section>
+
+</body>
+</html>
