@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy da Mulher sem Autossabotagem</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Lato:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.8;
+            color: #C9A961;
+            background: #0C1E3E;
+            overflow-x: hidden;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* MOLDURAS DOURADAS */
+        .golden-frame {
+            border: 5px solid #B8860B;
+            box-shadow: 
+                0 0 0 2px #D4AF37,
+                0 0 0 4px #B8860B,
+                0 10px 40px rgba(184, 134, 11, 0.4);
+            position: relative;
+        }
+        
+        .golden-frame::before,
+        .golden-frame::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #D4AF37;
+            z-index: 10;
+        }
+        
+        .golden-frame::before {
+            top: -4px;
+            left: -4px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .golden-frame::after {
+            bottom: -4px;
+            right: -4px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        /* HERO */
+        .hero {
+            background: 
+                linear-gradient(135deg, rgba(12, 30, 62, 0.88), rgba(15, 35, 70, 0.88)),
+                url('https://images.unsplash.com/photo-1580489944761-15a19d654956?w=1920&q=80') center/cover;
+            background-attachment: fixed;
+            padding: 100px 20px 120px;
+            text-align: center;
+            border-bottom: 3px solid #B8860B;
+            position: relative;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #D4AF37;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            text-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.8),
+                2px 2px 8px rgba(0,0,0,0.7);
+        }
+        
+        .hero .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #C9A961;
+            font-weight: 300;
+        }
+        
+        .hero .tagline {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #D4C5B0;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border-top: 2px solid #D4AF37;
+            border-bottom: 2px solid #D4AF37;
+        }
+        
+        /* IMAGENS PROPORCIONAIS */
+        .feature-image {
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 15px;
+            background: linear-gradient(135deg, #B8860B, #D4AF37, #B8860B);
+        }
+        
+        .feature-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border: 3px solid #0C1E3E;
+            display: block;
+        }
+        
+        /* SEÇÃO BRANCA */
+        .white-section {
+            background: #FFFFFF;
+            color: #0C1E3E;
+            padding: 80px 20px;
+        }
+        
+        .white-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #0C1E3E;
+            font-weight: 700;
+        }
+        
+        /* SEÇÃO AZUL */
+        .navy-section {
+            background: #0C1E3E;
+            color: #C9A961;
+            padding: 80px 20px;
+        }
+        
+        .navy-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #D4AF37;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* PAIN BOXES */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .pain-box {
+            background: #FFFFFF;
+            padding: 40px 30px;
+            border: 3px solid #B8860B;
+            box-shadow: 
+                0 0 0 2px #D4AF37,
+                0 8px 25px rgba(184, 134, 11, 0.2);
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+        }
+        
+        .pain-box::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            width: 30px;
+            height: 30px;
+            border-top: 3px solid #D4AF37;
+            border-left: 3px solid #D4AF37;
+        }
+        
+        .pain-box::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            right: -3px;
+            width: 30px;
+            height: 30px;
+            border-bottom: 3px solid #D4AF37;
+            border-right: 3px solid #D4AF37;
+        }
+        
+        .pain-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 0 0 2px #D4AF37,
+                0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        .pain-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        
+        .pain-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #0C1E3E;
+            font-weight: 600;
+        }
+        
+        .pain-box p {
+            color: #1A2F5A;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* IMAGEM COM TEXTO */
+        .image-hero {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+            height: 400px;
+            overflow: hidden;
+            border: 5px solid #B8860B;
+            box-shadow: 
+                0 0 0 2px #D4AF37,
+                0 15px 50px rgba(184, 134, 11, 0.4);
+        }
+        
+        .image-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.5);
+        }
+        
+        .image-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 2;
+            width: 90%;
+        }
+        
+        .image-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #D4AF37;
+            text-shadow: 
+                0 0 30px rgba(212, 175, 55, 1),
+                3px 3px 15px rgba(0,0,0,0.9);
+        }
+        
+        /* BENEFITS */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px 35px;
+            border: 3px solid #B8860B;
+            box-shadow: 
+                0 0 0 2px #D4AF37,
+                0 10px 35px rgba(184, 134, 11, 0.3);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 35px;
+            height: 35px;
+            border-top: 3px solid #D4AF37;
+            border-right: 3px solid #D4AF37;
+        }
+        
+        .benefit-card:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 0 2px #D4AF37,
+                0 15px 50px rgba(212, 175, 55, 0.5);
+        }
+        
+        .benefit-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+        
+        .benefit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #D4AF37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        .benefit-card p {
+            font-size: 1.2rem;
+            color: #C9A961;
+            line-height: 1.8;
+        }
+        
+        /* MODULES */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+        
+        .module-card {
+            background: #F8F8F8;
+            padding: 35px 25px;
+            border-left: 6px solid #B8860B;
+            box-shadow: 0 3px 15px rgba(184, 134, 11, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .module-card:hover {
+            background: #FFFFFF;
+            box-shadow: 0 8px 30px rgba(184, 134, 11, 0.3);
+        }
+        
+        .module-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0C1E3E;
+            margin-bottom: 15px;
+        }
+        
+        .module-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #0C1E3E;
+            font-weight: 600;
+        }
+        
+        .module-card p {
+            color: #1A2F5A;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        /* BONUS */
+        .bonus-section {
+            background: linear-gradient(135deg, #B8860B 0%, #D4AF37 50%, #B8860B 100%);
+            color: #0C1E3E;
+            padding: 70px 20px;
+            text-align: center;
+            border-top: 5px solid #D4AF37;
+            border-bottom: 5px solid #D4AF37;
+        }
+        
+        .bonus-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #0C1E3E;
+            font-weight: 700;
+        }
+        
+        .bonus-section p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+        
+        .bonus-box {
+            background: rgba(255, 255, 255, 0.25);
+            padding: 35px;
+            max-width: 700px;
+            margin: 30px auto;
+            border: 4px solid #0C1E3E;
+            box-shadow: 0 0 0 2px #D4AF37;
+        }
+        
+        .bonus-box strong {
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .email-box {
+            background: rgba(12, 30, 62, 0.4);
+            padding: 15px 25px;
+            display: inline-block;
+            margin: 15px 0;
+            font-weight: 700;
+            font-size: 1.3rem;
+            border: 2px solid #0C1E3E;
+        }
+        
+        /* INVESTMENT */
+        .investment-section {
+            background: #FFFFFF;
+            padding: 80px 20px;
+        }
+        
+        .price-box {
+            max-width: 700px;
+            margin: 50px auto;
+            background: #F8F8F8;
+            padding: 60px 50px;
+            border: 5px solid #B8860B;
+            box-shadow: 
+                0 0 0 3px #D4AF37,
+                0 15px 50px rgba(184, 134, 11, 0.3);
+            text-align: center;
+            position: relative;
+        }
+        
+        .price-box::before,
+        .price-box::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border: 4px solid #D4AF37;
+        }
+        
+        .price-box::before {
+            top: -5px;
+            left: -5px;
+            border-right: none;
+            border-bottom: none;
+        }
+        
+        .price-box::after {
+            bottom: -5px;
+            right: -5px;
+            border-left: none;
+            border-top: none;
+        }
+        
+        .price-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #0C1E3E;
+        }
+        
+        .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            margin: 30px 0;
+            color: #B8860B;
+        }
+        
+        .price-detail {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #1A2F5A;
+        }
+        
+        .included-list {
+            text-align: left;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+        
+        .included-list p {
+            font-size: 1.2rem;
+            margin: 12px 0;
+            color: #1A2F5A;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .included-list p::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #B8860B;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        /* BOTÃO */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #D4C5B0, #C4B5A0);
+            color: #0C1E3E;
+            padding: 20px 60px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            border: 3px solid #B8860B;
+            margin-top: 30px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 0 0 2px #D4AF37,
+                0 8px 25px rgba(184, 134, 11, 0.3);
+        }
+        
+        .cta-button:hover {
+            background: linear-gradient(135deg, #E4D5C0, #D4C5B0);
+            transform: translateY(-3px);
+            box-shadow: 
+                0 0 0 2px #D4AF37,
+                0 12px 35px rgba(184, 134, 11, 0.5);
+        }
+        
+        /* CONCLUSION */
+        .conclusion-section {
+            background: 
+                linear-gradient(135deg, rgba(12, 30, 62, 0.92), rgba(15, 35, 70, 0.92)),
+                url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1920&q=80') center/cover;
+            background-attachment: fixed;
+            padding: 100px 20px;
+            color: #C9A961;
+        }
+        
+        .conclusion-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            background: rgba(12, 30, 62, 0.85);
+            padding: 60px 40px;
+            border: 5px solid #B8860B;
+            box-shadow: 
+                0 0 0 3px #D4AF37,
+                0 20px 60px rgba(184, 134, 11, 0.4);
+            position: relative;
+        }
+        
+        .conclusion-content::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            width: 60px;
+            height: 60px;
+            border-top: 4px solid #D4AF37;
+            border-left: 4px solid #D4AF37;
+        }
+        
+        .conclusion-content::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            width: 60px;
+            height: 60px;
+            border-bottom: 4px solid #D4AF37;
+            border-right: 4px solid #D4AF37;
+        }
+        
+        .conclusion-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 40px;
+            color: #D4AF37;
+            font-weight: 700;
+            line-height: 1.3;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+        }
+        
+        .conclusion-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            margin-bottom: 30px;
+            color: #C9A961;
+        }
+        
+        .conclusion-text strong {
+            color: #D4AF37;
+            font-weight: 700;
+        }
+        
+        .conclusion-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #D4AF37;
+            margin: 50px 0;
+            padding: 30px;
+            border-left: 4px solid #D4AF37;
+            border-right: 4px solid #D4AF37;
+        }
+        
+        .final-message {
+            font-size: 1.5rem;
+            color: #D4AF37;
+            margin-top: 40px;
+            font-weight: 600;
+        }
+        
+        /* FAQ */
+        .faq-section {
+            background: #FFFFFF;
+            padding: 80px 20px;
+        }
+        
+        .faq-item {
+            background: #F8F8F8;
+            margin-bottom: 20px;
+            border-left: 5px solid #B8860B;
+            box-shadow: 0 2px 10px rgba(184, 134, 11, 0.1);
+        }
+        
+        .faq-question {
+            padding: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0C1E3E;
+            cursor: pointer;
+        }
+        
+        .faq-answer {
+            padding: 0 25px 25px 25px;
+            font-size: 1.1rem;
+            color: #1A2F5A;
+            line-height: 1.8;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: #0A1832;
+            color: #C9A961;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 3px solid #D4AF37;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .white-section h2, .navy-section h2 { font-size: 2rem; }
+            .price { font-size: 3.5rem; }
+            .cta-button { padding: 18px 40px; font-size: 1.2rem; }
+            .image-hero { height: 300px; }
+            .image-text h3 { font-size: 2rem; }
+            .feature-image img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="container">
+                <h1>ACADEMY DA MULHER<br>SEM AUTOSSABOTAGEM</h1>
+                <p class="subtitle">Liberte-se das vozes que te prendem</p>
+                <p class="tagline">"A liberdade começa quando você para de ser sua própria prisão"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMAGEM 1: MULHER MADURA REFLEXIVA -->
+    <div class="container">
+        <div class="feature-image golden-frame">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=700&q=80" alt="Mulher madura em reflexão">
+        </div>
+    </div>
+
+    <!-- PAIN -->
+    <section class="white-section">
+        <div class="container">
+            <h2>Você se reconhece aqui?</h2>
+            <div class="pain-grid">
+                <div class="pain-box">
+                    <span class="pain-icon">🔒</span>
+                    <h3>Paralisada pelo medo</h3>
+                    <p>Quer mudar, mas o medo de dar o próximo passo te congela. Cada decisão parece um risco imenso.</p>
+                </div>
+                <div class="pain-box">
+                    <span class="pain-icon">💔</span>
+                    <h3>Relacionamentos que drenam</h3>
+                    <p>Sabe que precisa sair de padrões abusivos ou dependentes, mas não sente força para romper.</p>
+                </div>
+                <div class="pain-box">
+                    <span class="pain-icon">🗣️</span>
+                    <h3>Vozes internas sabotadoras</h3>
+                    <p>"Você não é capaz", "Não vai dar certo". Essas vozes destroem sua motivação.</p>
+                </div>
+                <div class="pain-box">
+                    <span class="pain-icon">🚪</span>
+                    <h3>Portas que não se abrem</h3>
+                    <p>Busca transformação, mas não sabe qual porta abrir. Sente que está travada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMAGEM 2: MULHER MADURA FORTE -->
+    <div class="container">
+        <div class="image-hero">
+            <img src="https://images.unsplash.com/photo-1592827095305-68f21eaeee5a?w=800&q=80" alt="Mulher madura determinada">
+            <div class="image-text">
+                <h3>É hora de quebrar as correntes</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- BENEFITS -->
+    <section class="navy-section">
+        <div class="container">
+            <h2>Imagine voar sem peso</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">🕊️</span>
+                    <h3>Leveza</h3>
+                    <p>Quem não voa mais alto quando se liberta do peso da autossabotagem?</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">✨</span>
+                    <h3>Liberdade</h3>
+                    <p>Quem não vive com mais felicidade quando vive em verdadeira liberdade?</p>
+                </div>
+                <div class="benefit-card">
+                    <span class="benefit-icon">👑</span>
+                    <h3>Empoderamento</h3>
+                    <p>Quem não se sente empoderada sem as "algemas invisíveis"?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODULES -->
+    <section class="white-section">
+        <div class="container">
+            <h2>8 Módulos Transformadores</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 30px; color: #1A2F5A;">Cada módulo com 1 ferramenta exclusiva</p>
+            
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-number">01</div>
+                    <h3>Reconhecendo a Sabotagem</h3>
+                    <p>Identifique os padrões invisíveis</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">02</div>
+                    <h3>As Vozes Internas</h3>
+                    <p>Desmonte o discurso paralisante</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">03</div>
+                    <h3>Medo vs. Coragem</h3>
+                    <p>Transforme medo em ação</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">04</div>
+                    <h3>Rompendo Padrões</h3>
+                    <p>Saia de relacionamentos tóxicos</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">05</div>
+                    <h3>Força Interior</h3>
+                    <p>Banque suas escolhas</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">06</div>
+                    <h3>Decisões Conscientes</h3>
+                    <p>Escolha com clareza</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">07</div>
+                    <h3>Liberdade Emocional</h3>
+                    <p>Quebre as algemas invisíveis</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">08</div>
+                    <h3>A Nova Você</h3>
+                    <p>Integre a transformação</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BONUS -->
+    <section class="bonus-section">
+        <div class="container">
+            <h2>🎁 BÔNUS EXCLUSIVO</h2>
+            <p><strong>Após 7 dias:</strong> Você receberá o <strong>Mapa de Energia Financeira</strong></p>
+            
+            <div class="bonus-box">
+                <strong>📧 Como receber:</strong>
+                <p>Envie para:</p>
+                <div class="email-box">gestaodoeu26@gmail.com</div>
+                <p style="margin-top: 20px;">
+                    ✓ Nome de batismo (com acentuação)<br>
+                    ✓ Data de nascimento
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMAGEM 3: MULHER MADURA EMPODERADA -->
+    <div class="container">
+        <div class="feature-image golden-frame">
+            <img src="https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=700&q=80" alt="Mulher madura empoderada">
+        </div>
+    </div>
+
+    <!-- INVESTMENT -->
+    <section class="investment-section">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; text-align: center; margin-bottom: 50px; color: #0C1E3E; font-weight: 700;">Investimento na Sua Liberdade</h2>
+            
+            <div class="price-box">
+                <div class="price-label">Investimento</div>
+                <div class="price">R$ 97</div>
+                <div class="price-detail">Pagamento único</div>
+                
+                <div class="included-list">
+                    <p>8 Módulos Completos</p>
+                    <p>8 Ferramentas Exclusivas</p>
+                    <p>Bônus: Mapa Energético</p>
+                    <p>Acesso Imediato</p>
+                    <p>Acesso Vitalício</p>
+                </div>
+                
+                <a href="LINK_KIWIFY_AQUI" class="cta-button">Quero me libertar agora</a>
+                
+                <p style="margin-top: 30px; color: #1A2F5A;">🔒 Pagamento seguro</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section class="conclusion-section">
+        <div class="conclusion-content">
+            <h2>O Momento é Agora.<br>A Decisão é Sua.</h2>
+            
+            <p class="conclusion-text">
+                Você chegou até aqui porque algo dentro de você <strong>sabe que é possível</strong>.
+            </p>
+            
+            <p class="conclusion-quote">
+                "A vida não está esperando você ficar pronta.<br>
+                Ela está esperando você ter CORAGEM."
+            </p>
+            
+            <p class="conclusion-text">
+                Por apenas <strong>R$ 97</strong>, você está a um clique de uma versão de você que <strong>não tem medo de ser quem realmente é</strong>.
+            </p>
+            
+            <p class="conclusion-text" style="font-size: 1.5rem; margin-top: 50px;">
+                <strong>A pergunta é: <br>"Eu estou pronta para me libertar?"</strong>
+            </p>
+            
+            <div style="margin-top: 50px;">
+                <a href="LINK_KIWIFY_AQUI" class="cta-button">SIM, ESTOU PRONTA</a>
+            </div>
+            
+            <p class="final-message">
+                <strong>Escolha agora.</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; text-align: center; margin-bottom: 50px; color: #0C1E3E; font-weight: 700;">Perguntas Frequentes</h2>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="faq-item">
+                    <div class="faq-question">Para quem é este programa?</div>
+                    <div class="faq-answer">Para mulheres de 35 a 45 anos presas em padrões de autossabotagem e medo.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Como funciona o acesso?</div>
+                    <div class="faq-answer">Acesso imediato após confirmação do pagamento.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Como recebo o bônus?</div>
+                    <div class="faq-answer">Após 7 dias, envie nome e data de nascimento para gestaodoeu26@gmail.com</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Por quanto tempo tenho acesso?</div>
+                    <div class="faq-answer">Acesso vitalício a todo o conteúdo.</div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">E se eu não conseguir resultados?</div>
+                    <div class="faq-answer">A transformação acontece quando você se compromete com o processo. Cada módulo traz ferramentas práticas — o resultado depende da sua aplicação. <strong>Confie no processo. Aposte em você! Prossiga...</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTÃO FINAL -->
+    <section style="background: #0C1E3E; padding: 80px 20px; text-align: center;">
+        <div class="container">
+            <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 30px; color: #D4AF37; font-weight: 700; text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);">
+                Pronta para sua transformação?
+            </h2>
+            <p style="font-size: 1.4rem; color: #C9A961; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Não espere mais. Sua liberdade está a um clique de distância.
+            </p>
+            <a href="LINK_KIWIFY_AQUI" class="cta-button" style="font-size: 1.6rem; padding: 25px 70px;">
+                COMEÇAR AGORA
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p style="font-size: 1.1rem; margin-bottom: 10px;">&copy; 2026 Academy da Mulher sem Autossabotagem</p>
+        <p>Todos os direitos reservados</p>
+        <p style="margin-top: 20px;">gestaodoeu26@gmail.com</p>
+    </footer>
+</body>
+</html>
